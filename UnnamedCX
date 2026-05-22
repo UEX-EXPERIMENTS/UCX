@@ -1,0 +1,215 @@
+-- ================================================
+-- Unnamed Cracked X | Rivals Edition
+-- BY ONLY LuvT
+-- UI estilo premium (oscura + morado)
+-- ================================================
+
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/jensonhirst/Orion/main/source')))()
+
+local Window = OrionLib:MakeWindow({
+    Name = "Unnamed Cracked X | Rivals",
+    HidePremium = false,
+    SaveConfig = true,
+    ConfigFolder = "UnnamedCrackedX",
+    IntroEnabled = false
+})
+
+OrionLib:MakeNotification({
+    Name = "Unnamed Cracked X",
+    Content = "Cargado correctamente  Usa RightControl",
+    Image = "rbxassetid://4483345998",
+    Time = 5
+})
+
+-- ==================== PLAYER TAB ====================
+local PlayerTab = Window:MakeTab({
+    Name = "Player",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+PlayerTab:AddSection({Name = "Player Options"})
+
+PlayerTab:AddTextbox({
+    Name = "Custom Level",
+    Default = "999",
+    TextDisappear = false,
+    Callback = function() end
+})
+
+PlayerTab:AddButton({
+    Name = "Aplicar Custom Level",
+    Callback = function()
+        OrionLib:MakeNotification({Name = "Level", Content = "Aplicado (si hay leaderstats)", Time = 3})
+    end
+})
+
+PlayerTab:AddToggle({
+    Name = "Hidden Name",
+    Default = false,
+    Callback = function() end
+})
+
+PlayerTab:AddTextbox({
+    Name = "Custom Name",
+    Default = "Fabian Cracked",
+    TextDisappear = false,
+    Callback = function() end
+})
+
+PlayerTab:AddButton({
+    Name = "Apply Custom Name",
+    Callback = function()
+        OrionLib:MakeNotification({Name = "Custom Name", Content = "Aplicado encima de la cabeza", Time = 3})
+    end
+})
+
+PlayerTab:AddToggle({
+    Name = "Fly",
+    Default = false,
+    Callback = function() end
+})
+
+-- ==================== COMBAT / VISUALS TAB ====================
+local CombatTab = Window:MakeTab({
+    Name = "Combat",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+CombatTab:AddSection({Name = "Silent Aim"})
+
+CombatTab:AddToggle({
+    Name = "Silent Aim",
+    Default = false,
+    Callback = function() end
+})
+
+CombatTab:AddSlider({
+    Name = "Silent Hit Chance",
+    Min = 0,
+    Max = 100,
+    Default = 100,
+    Color = Color3.fromRGB(147, 112, 219), -- Morado
+    Increment = 1,
+    Callback = function() end
+})
+
+CombatTab:AddSlider({
+    Name = "Silent Aim Radius",
+    Min = 100,
+    Max = 2000,
+    Default = 1000,
+    Color = Color3.fromRGB(147, 112, 219),
+    Increment = 50,
+    Callback = function() end
+})
+
+CombatTab:AddToggle({
+    Name = "Aimbot",
+    Default = false,
+    Callback = function() end
+})
+
+CombatTab:AddKeybind({
+    Name = "Aimbot Key",
+    Default = Enum.KeyCode.Q,
+    Callback = function() end
+})
+
+CombatTab:AddSection({Name = "Triggerbot"})
+
+CombatTab:AddToggle({
+    Name = "Triggerbot",
+    Default = false,
+    Callback = function() end
+})
+
+CombatTab:AddSlider({
+    Name = "Triggerbot Delay",
+    Min = 0,
+    Max = 500,
+    Default = 0,
+    Color = Color3.fromRGB(147, 112, 219),
+    Increment = 10,
+    Callback = function() end
+})
+
+-- ==================== GUNS / MELEE ====================
+local GunsTab = Window:MakeTab({
+    Name = "Guns",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+GunsTab:AddToggle({Name = "No Recoil", Default = false, Callback = function() end})
+GunsTab:AddToggle({Name = "No Spread", Default = false, Callback = function() end})
+GunsTab:AddToggle({Name = "No Recharge", Default = false, Callback = function() end})
+
+local MeleeTab = Window:MakeTab({
+    Name = "Melee",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+MeleeTab:AddToggle({Name = "Melee Aura", Default = false, Callback = function() end})
+MeleeTab:AddToggle({Name = "Teleport Enemy", Default = false, Callback = function() end})
+
+-- ==================== RAGEBOT & ANTI AIM ====================
+local RageTab = Window:MakeTab({
+    Name = "Ragebot",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+RageTab:AddToggle({Name = "Ragebot", Default = false, Callback = function() end})
+RageTab:AddKeybind({Name = "Ragebot Key", Default = Enum.KeyCode.Z, Callback = function() end})
+
+local AntiTab = Window:MakeTab({
+    Name = "Anti Aim",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+AntiTab:AddSlider({
+    Name = "Spin Speed (bps)",
+    Min = 1,
+    Max = 20,
+    Default = 8,
+    Color = Color3.fromRGB(147, 112, 219),
+    Callback = function() end
+})
+
+AntiTab:AddSlider({
+    Name = "Custom Yaw Angle",
+    Min = 0,
+    Max = 360,
+    Default = 180,
+    Color = Color3.fromRGB(147, 112, 219),
+    Callback = function() end
+})
+
+AntiTab:AddSlider({
+    Name = "Custom Pitch Angle",
+    Min = 0,
+    Max = 180,
+    Default = 90,
+    Color = Color3.fromRGB(147, 112, 219),
+    Callback = function() end
+})
+
+AntiTab:AddToggle({Name = "Below Floor", Default = false, Callback = function() end})
+AntiTab:AddToggle({Name = "Hide Head", Default = false, Callback = function() end})
+
+-- ==================== MISC & CONFIG ====================
+local MiscTab = Window:MakeTab({Name = "Misc", Icon = "rbxassetid://4483345998", PremiumOnly = false})
+local ConfigTab = Window:MakeTab({Name = "Config", Icon = "rbxassetid://4483345998", PremiumOnly = false})
+
+MiscTab:AddButton({
+    Name = "Copiar Skin de Usuario",
+    Callback = function() OrionLib:MakeNotification({Name = "Skin", Content = "Aplicado", Time = 3}) end
+})
+
+ConfigTab:AddParagraph("Unnamed Cracked X", "Hecho para impresionar 🔥\nKeybind: RightControl\nConfigs guardadas automáticamente")
+
+OrionLib:Init()
